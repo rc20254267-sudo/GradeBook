@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>GradeBook — SGPA, CGPA & Mid Marks</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">G</div>
+    <div>
+      <h1>GradeBook</h1>
+      <p>SGPA · CGPA · Mid Marks</p>
+    </div>
+    <span class="offline-pill">Works offline</span>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <p class="eyebrow">YOUR ACADEMIC DASHBOARD</p>
+      <h2>Know where you stand.</h2>
+      <p class="muted">Calculate semester grades, cumulative performance and internal marks in one place.</p>
+    </section>
+
+    <nav class="tabs" aria-label="Calculators">
+      <button class="tab active" data-tab="sgpa">SGPA</button>
+      <button class="tab" data-tab="cgpa">CGPA</button>
+      <button class="tab" data-tab="mid">Mid Marks</button>
+    </nav>
+
+    <section class="panel active" id="sgpa-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / SEMESTER</p><h2>SGPA Calculator</h2></div>
+        <button class="btn btn-quiet" id="clear-sgpa">Clear entries</button>
+      </div>
+      <p class="muted">Add each subject's credits and earned grade point. SGPA is calculated using credit weighting.</p>
+      <div class="stats two">
+        <article class="stat"><span>Total credits</span><strong id="sgpa-credits">0</strong></article>
+        <article class="stat highlight"><span>Calculated SGPA</span><strong id="sgpa-result">—</strong></article>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Subject</th><th>Credits</th><th>Grade point</th><th></th></tr></thead>
+          <tbody id="subject-rows"></tbody>
+        </table>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="add-subject">+ Add subject</button>
+        <span class="muted small" id="sgpa-count">0 subjects entered</span>
+      </div>
+      <div class="formula"><b>Formula</b><code>SGPA = Σ(Credits × Grade Points) ÷ Σ(Credits)</code><span>Use the grade points assigned by your university, not raw marks.</span></div>
+    </section>
+
+    <section class="panel" id="cgpa-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">02 / CUMULATIVE</p><h2>CGPA Calculator</h2></div>
+        <button class="btn btn-quiet" id="clear-cgpa">Clear entries</button>
+      </div>
+      <div class="segmented" role="group" aria-label="CGPA method">
+        <button class="segment active" data-method="weighted">Credit weighted</button>
+        <button class="segment" data-method="simple">Simple average</button>
+      </div>
+      <p class="muted" id="cgpa-help">Enter each semester's SGPA and the total credits earned in that semester.</p>
+      <div class="stats two">
+        <article class="stat"><span>Semesters entered</span><strong id="cgpa-count">0</strong></article>
+        <article class="stat highlight"><span>Calculated CGPA</span><strong id="cgpa-result">—</strong></article>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Semester</th><th>SGPA (0–10)</th><th class="credit-col">Credits</th></tr></thead>
+          <tbody id="semester-rows"></tbody>
+        </table>
+      </div>
+      <div class="formula"><b>Formula</b><code id="cgpa-formula">CGPA = Σ(SGPA × Semester Credits) ÷ Σ(Semester Credits)</code><span>Use the calculation method prescribed by your university for official results.</span></div>
+    </section>
+
+    <section class="panel" id="mid-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">03 / INTERNAL ASSESSMENT</p><h2>Mid Marks Calculator</h2></div>
+        <button class="btn btn-quiet" id="clear-mid">Reset</button>
+      </div>
+      <div class="segmented" role="group" aria-label="Subject type">
+        <button class="segment active" data-mid-mode="regular">Regular subject</button>
+        <button class="segment" data-mid-mode="integrated">Integrated subject</button>
+      </div>
+      <p class="muted">Enter both mid-exam marks out of 40. The higher mid receives 80% weight and the lower receives 20% weight.</p>
+      <div class="input-grid">
+        <label>Mid 1 marks <input id="mid1" type="number" min="0" max="40" step="0.5" placeholder="Out of 40"></label>
+        <label>Mid 2 marks <input id="mid2" type="number" min="0" max="40" step="0.5" placeholder="Out of 40"></label>
+        <label id="assignment-wrap">Assignment marks <input id="assignment" type="number" min="0" max="30" step="0.5" value="0" placeholder="Out of 30"></label>
+      </div>
+      <p class="hint" id="mid-hint">Regular subject: assignment marks are converted from 30 to 10.</p>
+      <div class="result-card">
+        <span>Internal marks</span>
+        <div><strong id="mid-result">—</strong><span id="mid-outof">/ 30</span></div>
+        <div class="progress"><span id="mid-progress"></span></div>
+        <div class="breakdown">
+          <div><span>Better mid</span><b id="better-mid">—</b></div>
+          <div><span>Other mid</span><b id="other-mid">—</b></div>
+          <div id="assignment-breakdown"><span>Assignment contribution</span><b id="assignment-contribution">—</b></div>
+        </div>
+      </div>
+      <div class="formula"><b>Calculation</b><code id="mid-formula">(0.8 × Better Mid + 0.2 × Other Mid) ÷ 2 + Assignment ÷ 3</code><span>Integrated subjects omit the assignment component and are calculated out of 20.</span></div>
+    </section>
+
+    <footer><span>GradeBook</span><span>Calculations are performed locally in your browser.</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
